@@ -23,9 +23,9 @@ android {
         applicationId = "com.example.foodappproject"
         minSdk = 24
         targetSdk = 34
-        resValue("string", "avatar_cloud_name", providers.gradleProperty("CLOUDINARY_CLOUD_NAME").orElse("").get())
-        resValue("string", "avatar_upload_preset", providers.gradleProperty("CLOUDINARY_UPLOAD_PRESET").orElse("").get())
-        resValue("string", "maps_api_key", providers.gradleProperty("MAPS_API_KEY").orElse("").get())
+        resValue("string", "avatar_cloud_name", providers.gradleProperty("CLOUDINARY_CLOUD_NAME").orElse(machineProperties.getProperty("CLOUDINARY_CLOUD_NAME", "")).get())
+        resValue("string", "avatar_upload_preset", providers.gradleProperty("CLOUDINARY_UPLOAD_PRESET").orElse(machineProperties.getProperty("CLOUDINARY_UPLOAD_PRESET", "")).get())
+        resValue("string", "maps_api_key", providers.gradleProperty("MAPS_API_KEY").orElse(machineProperties.getProperty("MAPS_API_KEY", "")).get())
         buildConfigField("String", "FRESHCUT_API_URL", "\"$apiUrl\"")
         versionCode = 1
         versionName = "1.0"
