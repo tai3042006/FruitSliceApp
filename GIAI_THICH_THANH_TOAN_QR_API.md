@@ -101,7 +101,7 @@ Toàn bộ luồng thanh toán QR gồm **4 file chính**:
 > **Trả lời:** Không ạ. Em đã viết hàm `stopPollingPayment()` gọi `pollHandler.removeCallbacks(pollRunnable)` và đặt `isPollingPayment = false` tại cả 3 chỗ: khi bấm nút **Hủy giao dịch**, trong `setOnDismissListener()` của Dialog, và trong vòng đời `onDestroy()` của `cart_activity.java`.
 
 **Câu 3: Tại sao trên máy ảo Android lại gọi API qua địa chỉ `10.0.2.2:3000` thay vì `localhost:3000`?**
-> **Trả lời:** Vì bên trong máy ảo Android, `localhost` (`127.0.0.1`) trỏ về chính hệ điều hành của điện thoại ảo chứ không phải máy tính chạy Server. Địa chỉ `10.0.2.2` là cổng định tuyến (loopback alias) đặc biệt của Android Emulator để trỏ ra `localhost` của máy tính host. Ngoài ra em cũng cấu hình `adb reverse tcp:3000 tcp:3000` trong `run_app.bat` để trình duyệt trên máy ảo có thể vào trực tiếp bằng `localhost:3000`.
+> **Trả lời:** Vì bên trong máy ảo Android, `localhost` (`127.0.0.1`) trỏ về chính hệ điều hành của điện thoại ảo chứ không phải máy tính chạy Server. Địa chỉ `10.0.2.2` là cổng định tuyến (loopback alias) đặc biệt của Android Emulator để trỏ ra `localhost` của máy tính host.
 
 **Câu 4: Nếu đem hệ thống này chạy thực tế với ngân hàng thật thì phải sửa những gì?**
 > **Trả lời:** Phía App Android **giữ nguyên 100% không cần sửa**. Phía Backend `server.js` chỉ cần gắn Webhook từ dịch vụ đọc biến động số dư ngân hàng (như SePay, Casso hoặc PayOS) trỏ thẳng vào endpoint `POST /api/payments/:txCode/confirm` để khi tiền vào tài khoản MB Bank thì tự động đổi trạng thái sang `"PAID"`.

@@ -60,7 +60,7 @@ Giữ terminal mở khi dùng app. Kiểm tra `http://localhost:3000/api/health`
 | Điện thoại cùng Wi-Fi với máy tính | Thêm `FRESHCUT_API_URL=http://<IPv4-máy-tính>:3000/api` vào `local.properties`, thay phần trong dấu `<>` bằng IPv4 thực tế. Build và cài lại khi IP thay đổi. |
 | Điện thoại kết nối ADB | Khi để trống `FRESHCUT_API_URL`, chạy `adb reverse tcp:3000 tcp:3000` để app dùng `http://127.0.0.1:3000/api` qua kết nối ADB. |
 
-Có thể build APK từ thư mục gốc bằng `.\gradlew.bat :app:assembleDebug`. APK nằm tại `app/build/outputs/apk/debug/app-debug.apk`. Bản `run_app.bat` hiện dùng đường dẫn SDK và project cố định theo máy cũ. Các bước trên dùng được khi clone sang máy khác.
+Có thể build APK từ thư mục gốc bằng `.\gradlew.bat :app:assembleDebug`. APK nằm tại `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## 4. REST API chính
 
@@ -86,3 +86,12 @@ Khách hàng có thể đăng ký trên màn hình **Đăng ký tài khoản mua
 - Mật khẩu mặc định: `admin123`
 
 Thông tin trên áp dụng cho dữ liệu mẫu. Nếu mật khẩu đã được đổi trong backend đang chạy, dùng mật khẩu hiện tại.
+
+## 6. Đổi mã QR thanh toán
+
+1. Thay ảnh tĩnh [qr_payment.png](app/src/main/res/drawable/qr_payment.png) bằng ảnh QR mới, giữ nguyên tên file.
+2. Trong [cart_activity.java](app/src/main/java/com/example/foodappproject/cart_activity.java), cập nhật tên chủ tài khoản, số tài khoản và tên ngân hàng ở phần hiển thị QR và thông báo xác nhận giao dịch. Trường số điện thoại khách hàng là cấu hình riêng.
+3. Trong [server.js](backend-api/server.js), cập nhật thông tin người nhận trong hàm `renderAdminAndMbBankPortalHtml` để trang quản trị hiển thị cùng tài khoản.
+4. Khởi động lại backend, build và cài lại APK. Quét thử QR bằng app ngân hàng để đối chiếu tên người nhận và số tài khoản trước khi chuyển tiền.
+
+QR hiện là ảnh tĩnh. Trang quản trị xác nhận giao dịch thủ công.
