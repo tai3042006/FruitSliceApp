@@ -79,3 +79,10 @@ Có thể build APK từ thư mục gốc bằng `.\gradlew.bat :app:assembleDeb
 ## 5. Tài khoản dùng khi chạy thử
 
 Khách hàng có thể đăng ký trên màn hình **Đăng ký tài khoản mua hàng** với Firebase Email/Password. Để thử luồng quản trị hoặc tài khoản demo cũ, dùng tài khoản đã được thiết lập trong dữ liệu backend của môi trường chạy thử.
+
+**Admin mẫu cho backend chạy cục bộ**
+
+- Email: `admin@fruit.vn`
+- Mật khẩu mặc định: `admin123`
+
+Thông tin trên áp dụng cho dữ liệu mẫu. Nếu mật khẩu đã được đổi trong backend đang chạy, dùng mật khẩu hiện tại.
